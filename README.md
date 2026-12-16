@@ -1,41 +1,54 @@
-# ItemSwapper for NeoForge (Unofficial)
+# ItemSwapper for NeoForge
 
-Port independente do [ItemSwapper de tr7zw](https://github.com/tr7zw/ItemSwapper/tree/3732caa3dc1922fa2318d5bc9ab4ecb0fff081e5), baseado na versão Fabric [0.10.1 para 1.21.1](https://modrinth.com/mod/itemswapper/version/YjWfYbvE). Não é um lançamento oficial do projeto original.
+An unofficial, native NeoForge port of [tr7zw's ItemSwapper](https://github.com/tr7zw/ItemSwapper) for **Minecraft Java 1.21.1**. Hold **R** to swap the item in your hand without opening your inventory.
 
-**Minecraft Java 1.21.1 · Java 21 · NeoForge 21.1.268.** Não precisa de Fabric API, Sinytra Connector ou um segundo mod. As bibliotecas NeoForge TRender e TRansition já estão no JAR.
+This port is based on the [Fabric 0.10.1 release](https://modrinth.com/mod/itemswapper/version/YjWfYbvE), not the newer upstream beta series. It does not require Fabric API or Sinytra Connector.
 
-## Como experimentar
+## Features
 
-1. No perfil NeoForge 1.21.1, copie apenas `itemswapper-neoforge-0.10.1-port.1+mc1.21.1.jar` de `build/libs/` para `mods/`. Não copie o arquivo `-sources.jar`. Evite instalar duas versões de ItemSwapper.
-2. Em sobrevivência, selecione tábuas de carvalho e deixe escadas de carvalho no **inventário principal**, fora da barra rápida. Por padrão, as outras posições da barra são ignoradas.
-3. Segure **R**, mova o mouse até a opção de escadas e solte **R**. As pilhas devem trocar de lugar. A roda mostra variantes disponíveis; o clique do meio navega entre grupos relacionados quando houver. Há listas com rolagem para outros grupos e inventário com a mão vazia.
-4. Para mudar as opções, use a tela de configuração do mod ou edite `config/itemswapper.json` com o jogo fechado. A tecla fica nos controles do Minecraft.
+- **Quick swaps:** Hold **R**, point to an item, and release to swap. Open it with an empty hand to browse your inventory.
+- **Block palettes and item lists:** Switch between related blocks or scroll through tools, food, potions, and other items. Middle-click a palette entry to open a related group when available.
+- **Shulker support:** Swap with items in carried shulker boxes and restock the selected stack when the server supports it.
+- **Custom palettes:** Use your own resource packs or disable the built-in pack in Minecraft's resource pack screen. See the [upstream pack format guide](https://github.com/tr7zw/ItemSwapper/blob/3732caa3dc1922fa2318d5bc9ab4ecb0fff081e5/docs/1.%20Resource%20Pack%20Overview.md).
+- **Optional integrations:** Controlify, MidnightControls, Vivecraft, and Forgematica. Shift, Ctrl, and Alt combinations use NeoForge's native key modifiers.
 
-### Onde cada recurso funciona
+## Requirements and setup
 
-- **Só no cliente:** a troca comum usa os cliques nativos do inventário. Em servidor sem a extensão, pode aparecer um pedido de confirmação por endereço. Respeite as regras do servidor.
-- **Servidor e cliente com o port:** os canais NeoForge opcionais permitem trocar com as caixas de shulker do próprio inventário e completar pilhas compatíveis. Instale o mesmo JAR nos dois lados. O servidor valida o jogador, os slots e o conteúdo das pilhas; uma caixa não pode entrar em outra. Em partida local, o servidor integrado carrega o mesmo mod.
-- **Política do servidor:** `disableShulkers` desliga as operações nas caixas. `serverPreventModUsage` avisa os clientes compatíveis de que o uso está desativado e nega as operações especiais. Não bloqueia os cliques normais de inventário do próprio Minecraft.
-- **Outros servidores 1.21.1:** a troca e a reposição com shulkers funcionam também com o ItemSwapper Fabric 0.10.1 no servidor ou com ItemSwapperPlugin 0.2.1 no Paper. Para usar **Limpar slot** com o inventário cheio e guardar numa shulker em servidor dedicado, instale o port NeoForge dos dois lados.
-- **Integrações opcionais:** Controlify e MidnightControls no NeoForge; escolha de blocos de esquemas via Forgematica (equivalente ao Litematica); integração com Vivecraft. Combinações com Shift, Ctrl e Alt usam o sistema nativo do NeoForge em vez de depender do Amecs. A validação usou clientes reais em solo e no multiplayer; entradas de controle e VR foram simuladas.
+- Minecraft Java Edition **1.21.1**
+- Java **21**
+- NeoForge **21.1.268**, the tested version
 
-## Desenvolvimento
+1. Build the mod using the instructions below.
+2. Copy the game JAR from `build/libs/` into your NeoForge profile's `mods/` folder. Do not copy the `-sources.jar`.
+3. In Survival, hold oak planks and put oak stairs in the main inventory. Hold **R**, point to the stairs, and release **R**.
+4. Change the key in Minecraft's Controls or adjust behavior in the mod's configuration screen.
 
-Use o branch `port/neoforge-1.21.1`. O wrapper Gradle 9.2.1 baixa as dependências na primeira execução.
+## Multiplayer
+
+| Server setup | What to expect |
+| --- | --- |
+| Vanilla 1.21.1 | Ordinary inventory swaps only, where allowed. No special shulker access. |
+| NeoForge 1.21.1 with this port | Inventory swaps, shulker swaps, and restock. With a full inventory, **Clear Slot** can put the held stack into an eligible shulker with space. |
+| Fabric 1.21.1 with ItemSwapper 0.10.1 | Ordinary swaps, shulker swaps, and restock were tested. |
+| Paper 1.21.1 with ItemSwapperPlugin 0.2.1 | Ordinary swaps, shulker swaps, and restock were tested. |
+
+For a NeoForge server, install the port on both client and server for shulker features. Server owners can disable shulker operations or disallow ItemSwapper through the server configuration.
+
+## Development
 
 ```sh
-./gradlew build                 # JAR de jogo, fontes e teste JUnit
-./gradlew runGameTestServer    # GameTests nativos, mundo de testes em runs/gametest
-./gradlew runClient            # cliente de desenvolvimento em runs/client
-./gradlew runServer            # servidor de desenvolvimento em runs/server
+./gradlew build
+./gradlew runGameTestServer
 ```
 
-Aceite a [EULA do Minecraft](https://aka.ms/MinecraftEULA) no diretório da respectiva instância apenas se concordar. Os perfis de teste não fazem parte do Git. No Windows, use `gradlew.bat` no lugar de `./gradlew`.
+On Windows, use `gradlew.bat` instead. The build creates the game JAR and the corresponding sources JAR in `build/libs/`. Use `./gradlew runClient` to open a development client.
 
-A inicialização comum e os canais ficam em `ItemSwapperNeoForge`; as teclas, os recursos e as telas, em `ItemSwapperMod`. A lógica compartilhada e os recursos do projeto original permanecem em `src/main` e `XTVersionless`. Consulte a [documentação de pacotes](https://github.com/tr7zw/ItemSwapper/blob/3732caa3dc1922fa2318d5bc9ab4ecb0fff081e5/docs/1.%20Resource%20Pack%20Overview.md) para editar grupos. Os GameTests ficam em `src/gametest`; o JAR para jogar não inclui suas classes nem sua estrutura.
+The port was compared with Fabric 0.10.1 in real Minecraft clients, in single-player and on local dedicated servers. Controller and VR integrations were exercised with simulated input, not physical devices.
 
-## Autoria e licença
+## Credits and license
 
-Código original de tr7zw e colaboradores. Conceito de Xisumavoid, design de LizardOfOz, texturas de Stridey, logotipo de DnatorGames e contribuição de Ratty ao pacote de recursos. Consulte o [README original](https://github.com/tr7zw/ItemSwapper/blob/3732caa3dc1922fa2318d5bc9ab4ecb0fff081e5/README.md) como referência histórica; suas instruções para Fabric não se aplicam ao port.
+- **tr7zw and contributors**: original ItemSwapper.
+- **Xisumavoid**: original concept. **LizardOfOz**: design. **Stridey**: textures. **DnatorGames**: logo. **Ratty**: resource pack contributions.
+- **João Albéris**: unofficial NeoForge port.
 
-[LGPL-3.0-only](LICENSE) conforme a licença upstream e o Modrinth. O campo de licença de um metadado antigo do Fabric diverge. Consulte [NOTICE.md](NOTICE.md) antes de distribuir, mantenha os créditos e disponibilize as fontes correspondentes e os scripts de compilação.
+See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) for attribution, the upstream license, and bundled library notices.
