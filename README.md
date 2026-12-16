@@ -12,6 +12,18 @@ This port is based on the [Fabric 0.10.1 release](https://modrinth.com/mod/items
 - **Custom palettes:** Use your own resource packs or disable the built-in pack in Minecraft's resource pack screen. See the [upstream pack format guide](https://github.com/tr7zw/ItemSwapper/blob/3732caa3dc1922fa2318d5bc9ab4ecb0fff081e5/docs/1.%20Resource%20Pack%20Overview.md).
 - **Optional integrations:** Controlify, MidnightControls, Vivecraft, and Forgematica. Shift, Ctrl, and Alt combinations use NeoForge's native key modifiers.
 
+## In-game screenshots
+
+The block palettes and scrolling item lists below were captured in Minecraft 1.21.1 with this NeoForge port.
+
+| Block variants | Dyes | Redstone |
+| --- | --- | --- |
+| <img src="docs/screenshots/oak-palette.png" width="200" alt="Oak blocks and building variants in the ItemSwapper palette"> | <img src="docs/screenshots/dye-palette.png" width="200" alt="Colorful dyes in the ItemSwapper palette"> | <img src="docs/screenshots/redstone-palette.png" width="200" alt="Redstone dust, repeaters, pistons, and other redstone components in a palette"> |
+
+| Wood types | Tools | Potions |
+| --- | --- | --- |
+| <img src="docs/screenshots/wood-variants.png" width="200" alt="Different wood planks in a single palette"> | <img src="docs/screenshots/tool-list.png" width="200" alt="Scrolling list of tools with the iron shovel selected"> | <img src="docs/screenshots/potion-list.png" width="200" alt="Scrolling list showing separate potion effects and durations"> |
+
 ## Requirements and setup
 
 - Minecraft Java Edition **1.21.1**
