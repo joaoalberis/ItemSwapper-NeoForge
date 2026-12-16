@@ -146,6 +146,11 @@ public class ItemGroupManager {
         return list.get(0);
     }
 
+    public ItemGroup getItemPage(Item item, boolean rememberPalette) {
+        ItemGroup recent = rememberPalette ? getLastPickedItemGroup(item) : null;
+        return recent != null ? recent : getItemPage(item);
+    }
+
     public void registerListCollection(ItemList items) {
         if (!items.isDisableAutoLink()) {
             for (Item i : items.getItems()) {

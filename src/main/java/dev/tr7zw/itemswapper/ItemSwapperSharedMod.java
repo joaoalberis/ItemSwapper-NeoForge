@@ -185,12 +185,7 @@ public abstract class ItemSwapperSharedMod extends ItemSwapperBase {
             }
             return true;
         } else {
-            ItemGroup group = itemGroupManager.getLastPickedItemGroup(itemInHand);
-            if (group != null) {
-                openSquareSwitchScreen(group);
-                return true;
-            }
-            group = itemGroupManager.getItemPage(itemInHand);
+            ItemGroup group = itemGroupManager.getItemPage(itemInHand, configManager.getConfig().rememberPalette);
             if (group != null) {
                 openSquareSwitchScreen(group);
                 return true;
