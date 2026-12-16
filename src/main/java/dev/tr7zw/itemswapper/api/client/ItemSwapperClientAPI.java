@@ -26,7 +26,7 @@ public class ItemSwapperClientAPI {
      * These providers will be called before the inventory gets checked. Example
      * usecase: systems that suck up picked up items, and that now should get used
      * up before the inventory.
-     * 
+     *
      * @param provider
      */
     public void registerEarlyItemProvider(ItemProvider provider) {
@@ -36,7 +36,7 @@ public class ItemSwapperClientAPI {
     /**
      * These providers will be called after the inventory gets checked. Example
      * usecase: Checking remote storage like enderchests/refined storage
-     * 
+     *
      * @param provider
      */
     public void registerLateItemProvider(ItemProvider provider) {
@@ -46,7 +46,7 @@ public class ItemSwapperClientAPI {
     /**
      * Register a {@link ContainerProvider} that can grab items out of containers
      * inside the players inventory
-     * 
+     *
      * @param provider
      */
     public void registerContainerProvider(ContainerProvider provider) {

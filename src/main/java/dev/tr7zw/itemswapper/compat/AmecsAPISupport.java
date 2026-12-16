@@ -3,7 +3,7 @@ package dev.tr7zw.itemswapper.compat;
 /**
  * This is a stupid hack and might need to be fixed with help of the Amecs-API
  * dev
- * 
+ *
  * @author tr7zw
  *
  */

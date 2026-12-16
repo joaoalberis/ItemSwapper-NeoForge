@@ -33,38 +33,21 @@ public class BlockTextureManager {
         colorMap.clear();
         BuiltInRegistries.BLOCK.entrySet().forEach(e -> {
             BlockState state = e.getValue().getStateDefinition().any();
-            //? if >= 26.1 {
 
-            TextureAtlasSprite sprite = Minecraft.getInstance().getModelManager().getBlockStateModelSet()
-                    .getParticleMaterial(state).sprite();
-            //? } else {
+            TextureAtlasSprite sprite = Minecraft.getInstance().getBlockRenderer().getBlockModel(state)
 
-            /*TextureAtlasSprite sprite = Minecraft.getInstance().getBlockRenderer().getBlockModel(state)
-                    //? if >= 1.21.5 {
-            
-                    .particleIcon();
-            //? } else {
-            /^
                     .getParticleIcon();
-            ^///? }
-            *///? }
             if (state.canOcclude() && !state.hasBlockEntity()) {
                 for (String key : bannedKeywords) {
-                    if (e.getKey()/*? >= 1.21.11 {*/ .identifier() /*?} else {*//* .location() *//*?}*/.toString()
+                    if (e.getKey().location().toString()
                             .contains(key)) {
                         return;
                     }
                 }
                 NativeImage img = ((SpriteContentsAccess) sprite.contents()).getOriginalImage();
-                //? if >= 1.21.3 {
 
                 colorMap.put(e.getValue(),
-                        ColorUtil.primaryColorDetection(img.getPixelsABGR(), ColorFormat.ABGR, 0.3f));
-                //? } else {
-                /*
-                colorMap.put(e.getValue(),
                         ColorUtil.primaryColorDetection(img.getPixelsRGBA(), ColorFormat.RGBA, 0.3f));
-                *///? }
                    //                UnpackedColor[] colors = ColorUtil.primaryColorDetection(img.getPixelsRGBA(), 0.3f);
                    //                UnpackedColor c2 = ColorUtil.calculateAverageColor(Arrays.stream(img.getPixelsRGBA()).mapToObj(UnpackedColor::new).toList());
                    //                System.out.println("Fist Pixel: " + new UnpackedColor(img.getPixelsRGBA()[0]) + " org: " + c2 + " new: " + Arrays.toString(colors));

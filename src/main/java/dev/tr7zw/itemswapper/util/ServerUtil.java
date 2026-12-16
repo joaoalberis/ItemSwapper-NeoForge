@@ -10,42 +10,18 @@ import net.minecraft.world.item.ItemStack;
 public class ServerUtil {
 
     public static boolean isSame(ItemStack a, ItemStack b) {
-        //? if < 1.17.0 {
-
-        // return ItemStack.isSame(a, b);
-        //? } else if <= 1.20.4 {
-        /*
-        return ItemStack.isSameItemSameTags(a, b);
-        *///? } else {
 
         return ItemStack.isSameItemSameComponents(a, b);
-        //? }
     }
 
-    public static Identifier getResourceLocation(String namespace, String path) {
-        //? if >= 1.21.11 {
+    public static ResourceLocation getResourceLocation(String namespace, String path) {
 
-        return Identifier.fromNamespaceAndPath(namespace, path);
-        //? } else if >= 1.21.0 {
-        /*
-        return Identifier.fromNamespaceAndPath(namespace, path);
-        *///? } else {
-        /*
-         return new Identifier(namespace, path);
-        *///? }
+        return ResourceLocation.fromNamespaceAndPath(namespace, path);
     }
 
-    public static Identifier getResourceLocation(String key) {
-        //? if >= 1.21.11 {
+    public static ResourceLocation getResourceLocation(String key) {
 
-        return Identifier.parse(key);
-        //? } else if >= 1.21.0 {
-        /*
-        return Identifier.parse(key);
-        *///? } else {
-        /*
-         return new Identifier(key);
-        *///? }
+        return ResourceLocation.parse(key);
     }
 
 }

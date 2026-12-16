@@ -19,13 +19,7 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-//? if >= 1.20.0 {
-
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-//? } else {
-/*
-import com.mojang.blaze3d.vertex.PoseStack;
-*///? }
+import net.minecraft.client.gui.GuiGraphics;
 
 @Mixin(ContainerScreen.class)
 public abstract class ContainerScreenMixin extends AbstractContainerScreen<ChestMenu> {
@@ -34,20 +28,9 @@ public abstract class ContainerScreenMixin extends AbstractContainerScreen<Chest
         super(abstractContainerMenu, inventory, component);
     }
 
-    //? if >= 26.1 {
+    @Inject(method = "render", at = @At("HEAD"))
 
-    @Inject(method = "extractBackground", at = @At("HEAD"))
-    //? } else {
-
-    /*@Inject(method = "render", at = @At("HEAD"))
-     *///? }
-        //? if >= 1.20.0 {
-
-    public void render(GuiGraphicsExtractor graphics, int i, int j, float f, CallbackInfo ci) {
-        //? } else {
-        /*
-            public void render(PoseStack graphics, int i, int j, float f, CallbackInfo ci) {
-        *///? }
+    public void render(GuiGraphics graphics, int i, int j, float f, CallbackInfo ci) {
         if (!ConfigManager.getInstance().getConfig().editMode) {
             return;
         }
@@ -63,12 +46,6 @@ public abstract class ContainerScreenMixin extends AbstractContainerScreen<Chest
         overlay.openItemGroup(ItemGroup.builder().withItems(ItemUtil.toDefault(items)).build()); // init after setting
                                                                                                  // values
 
-        //? if >= 26.1 {
-
-        overlay.extractRenderState(graphics, 0, 0, f);
-        //? } else {
-
-        /*overlay.render(graphics, 0, 0, f);
-        *///? }
+        overlay.render(graphics, 0, 0, f);
     }
 }

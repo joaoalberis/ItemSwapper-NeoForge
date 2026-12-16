@@ -9,7 +9,7 @@ import net.minecraft.world.item.Item;
 /**
  * Provide {@link AvailableSlot}s from outside the players inventory, that are
  * not containers inside the inventory.
- * 
+ *
  * @author tr7zw
  *
  */

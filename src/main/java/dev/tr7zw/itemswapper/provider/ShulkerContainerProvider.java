@@ -10,6 +10,7 @@ import com.google.common.collect.Sets;
 import dev.tr7zw.itemswapper.ItemSwapperSharedMod;
 import dev.tr7zw.itemswapper.api.AvailableSlot;
 import dev.tr7zw.itemswapper.api.client.ContainerProvider;
+import dev.tr7zw.itemswapper.util.NetworkUtil;
 import dev.tr7zw.itemswapper.util.ShulkerHelper;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.Item;
@@ -31,7 +32,8 @@ public class ShulkerContainerProvider implements ContainerProvider {
 
     @Override
     public List<AvailableSlot> processItemStack(ItemStack itemStack, Item item, boolean limit, int slotId) {
-        if (!ItemSwapperSharedMod.instance.areShulkersEnabled()) {
+        if (!ItemSwapperSharedMod.instance.areShulkersEnabled()
+                || (item == Items.AIR && !NetworkUtil.canStoreInShulker())) {
             return Collections.emptyList();
         }
         List<ItemStack> shulkerItems = ShulkerHelper.getItems(itemStack);

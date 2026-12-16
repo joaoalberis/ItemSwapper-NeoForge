@@ -6,6 +6,7 @@ import java.util.Map.Entry;
 import dev.tr7zw.itemswapper.ItemSwapperBase;
 import dev.tr7zw.itemswapper.ItemSwapperSharedMod;
 import dev.tr7zw.itemswapper.api.client.ContainerProvider;
+import dev.tr7zw.itemswapper.provider.ShulkerContainerProvider;
 import dev.tr7zw.itemswapper.config.ConfigManager;
 import dev.tr7zw.itemswapper.manager.itemgroups.*;
 import dev.tr7zw.itemswapper.util.ColorUtil.UnpackedColor;
@@ -19,9 +20,9 @@ import static dev.tr7zw.transition.mc.GeneralUtil.getResourceLocation;
 
 public class ItemGroupManager {
 
-    private final Map<Identifier, ItemGroup> groupMapping = new HashMap<>();
+    private final Map<ResourceLocation, ItemGroup> groupMapping = new HashMap<>();
     private final Map<Item, List<ItemGroup>> paletteMapping = new HashMap<>();
-    private final Map<Identifier, ItemList> listKeyMapping = new HashMap<>();
+    private final Map<ResourceLocation, ItemList> listKeyMapping = new HashMap<>();
     private final Map<Item, ItemList> listMapping = new HashMap<>();
     private final Map<Item, ItemGroup> lastPicked = new HashMap<>();
 
@@ -90,7 +91,10 @@ public class ItemGroupManager {
         if (current == null && slot != -1 && !ConfigManager.getInstance().getConfig().disableShulkers) {
             ContainerProvider provider = ItemSwapperSharedMod.instance.getClientProviderManager()
                     .getContainerProvider(clicked.getItem());
-            if (provider != null) {
+            // The native capability gate applies only to this mod's shulker
+            // implementation. An extension can negotiate its own containers.
+            if (provider != null && (!(provider instanceof ShulkerContainerProvider)
+                    || ItemSwapperSharedMod.instance.areShulkersEnabled())) {
                 return new ContainerPage(slot);
             }
         }
@@ -163,7 +167,7 @@ public class ItemGroupManager {
         return null;
     }
 
-    public Page getPage(Identifier location) {
+    public Page getPage(ResourceLocation location) {
         if (groupMapping.containsKey(location)) {
             return new ItemGroupPage(groupMapping.get(location));
         } else if (listKeyMapping.containsKey(location)) {
@@ -238,7 +242,7 @@ public class ItemGroupManager {
 
     /**
      * Checks if resource pack is selected.
-     * 
+     *
      * @return True if item groups could be loaded, false if at least one Hashmap is
      *         empty.
      */

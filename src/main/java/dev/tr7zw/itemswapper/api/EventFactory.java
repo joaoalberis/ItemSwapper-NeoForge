@@ -6,7 +6,7 @@ import java.util.function.Consumer;
 /**
  * Cut down self-implemented version of the Fabric API events. Should do the
  * job? https://en.wikipedia.org/wiki/KISS_principle
- * 
+ *
  * @author tr7zw
  *
  */

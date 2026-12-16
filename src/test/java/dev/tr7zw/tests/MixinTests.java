@@ -8,6 +8,7 @@ import org.objenesis.ObjenesisStd;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
+import net.minecraft.client.Options;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -16,13 +17,7 @@ import net.minecraft.server.Bootstrap;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.item.InstrumentItem;
 
-//? if >= 1.21.0 {
-
 import net.minecraft.world.item.Items;
-//? } else {
-/*
-import net.minecraft.world.item.RecordItem;
-*///? }
 
 public class MixinTests {
 
@@ -41,14 +36,10 @@ public class MixinTests {
         objenesis.newInstance(InstrumentItem.class);
         objenesis.newInstance(Minecraft.class);
         objenesis.newInstance(MouseHandler.class);
+        objenesis.newInstance(Options.class);
         objenesis.newInstance(IntegratedPlayerList.class);
-        //? if >= 1.21.0 {
 
         objenesis.newInstance(Items.class);
-        //? } else {
-        /*
-        objenesis.newInstance(RecordItem.class);
-        *///? }
         objenesis.newInstance(ServerGamePacketListenerImpl.class);
     }
 

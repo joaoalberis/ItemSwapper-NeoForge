@@ -24,7 +24,7 @@ public interface GuiWidget {
 
     /**
      * A click is done via the middle mouse key
-     * 
+     *
      * @param slot
      */
     public void onSecondaryClick(SwitchItemOverlay overlay, GuiSlot slot, int xOffset, int yOffset);
@@ -32,7 +32,7 @@ public interface GuiWidget {
     /**
      * Close is called when letting go from the key/re-pressing it in toggle
      * mode/left click
-     * 
+     *
      * @param slot
      * @return should the ui stay open if possible
      */

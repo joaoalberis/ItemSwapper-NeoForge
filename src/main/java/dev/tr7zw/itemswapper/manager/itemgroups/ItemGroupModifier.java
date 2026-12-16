@@ -4,7 +4,7 @@ import net.minecraft.resources.*;
 
 public class ItemGroupModifier {
 
-    private final Identifier target;
+    private final ResourceLocation target;
     private final ItemEntry[] addItems;
     private final ItemEntry[] removeItems;
 
@@ -14,7 +14,7 @@ public class ItemGroupModifier {
         this.removeItems = builder.removeItems;
     }
 
-    public Identifier getTarget() {
+    public ResourceLocation getTarget() {
         return target;
     }
 
@@ -31,14 +31,14 @@ public class ItemGroupModifier {
     }
 
     public static final class Builder {
-        private Identifier target;
+        private ResourceLocation target;
         private ItemEntry[] addItems;
         private ItemEntry[] removeItems;
 
         private Builder() {
         }
 
-        public Builder withTarget(Identifier target) {
+        public Builder withTarget(ResourceLocation target) {
             this.target = target;
             return this;
         }

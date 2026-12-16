@@ -10,19 +10,19 @@ import net.minecraft.world.item.Item;
 
 /**
  * Lombok afaik doesn't work for Loom, so using spark to generate the builder
- * 
+ *
  * @author tr7zw
  *
  */
 public class ItemGroup {
 
-    private final Identifier id;
+    private final ResourceLocation id;
     private final Component displayName;
     private final Item icon;
     private final int priority;
     private final boolean disableAutoLink;
-    private final Identifier fallbackLink;
-    private final Identifier forcedLink;
+    private final ResourceLocation fallbackLink;
+    private final ResourceLocation forcedLink;
     private final ItemEntry[] items;
     private final Set<Item> openOnlyItems;
     private final Set<Item> ignoreItems;
@@ -42,7 +42,7 @@ public class ItemGroup {
         this.shortcuts = builder.shortcuts;
     }
 
-    public Identifier getId() {
+    public ResourceLocation getId() {
         return id;
     }
 
@@ -58,11 +58,11 @@ public class ItemGroup {
         return priority;
     }
 
-    public Identifier getFallbackLink() {
+    public ResourceLocation getFallbackLink() {
         return fallbackLink;
     }
 
-    public Identifier getForcedLink() {
+    public ResourceLocation getForcedLink() {
         return forcedLink;
     }
 
@@ -98,13 +98,13 @@ public class ItemGroup {
     }
 
     public static final class Builder {
-        private Identifier id;
+        private ResourceLocation id;
         private Component displayName;
         private Item icon;
         private int priority;
         private boolean disableAutoLink;
-        private Identifier fallbackLink;
-        private Identifier forcedLink;
+        private ResourceLocation fallbackLink;
+        private ResourceLocation forcedLink;
         private ItemEntry[] items;
         private Set<Item> openOnlyItems = Collections.emptySet();
         private Set<Item> ignoreItems = Collections.emptySet();
@@ -113,7 +113,7 @@ public class ItemGroup {
         private Builder() {
         }
 
-        public Builder withId(Identifier id) {
+        public Builder withId(ResourceLocation id) {
             this.id = id;
             return this;
         }
@@ -138,12 +138,12 @@ public class ItemGroup {
             return this;
         }
 
-        public Builder withFallbackLink(Identifier fallbackLink) {
+        public Builder withFallbackLink(ResourceLocation fallbackLink) {
             this.fallbackLink = fallbackLink;
             return this;
         }
 
-        public Builder withForcedLink(Identifier forcedLink) {
+        public Builder withForcedLink(ResourceLocation forcedLink) {
             this.forcedLink = forcedLink;
             return this;
         }
@@ -168,7 +168,7 @@ public class ItemGroup {
             return this;
         }
 
-        public Identifier getId() {
+        public ResourceLocation getId() {
             return id;
         }
 
@@ -184,11 +184,11 @@ public class ItemGroup {
             return disableAutoLink;
         }
 
-        public Identifier getFallbackLink() {
+        public ResourceLocation getFallbackLink() {
             return fallbackLink;
         }
 
-        public Identifier getForcedLink() {
+        public ResourceLocation getForcedLink() {
             return forcedLink;
         }
 

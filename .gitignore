@@ -53,3 +53,12 @@ src/main/java/dev/tr7zw/util/ModLoaderUtil.java
 src/main/neoforge-resources/META-INF/neoforge.mods.toml
 /src/main/java/dev/tr7zw/util
 pmd-rules.xml
+
+# Unofficial NeoForge port
+!build.gradle
+!settings.gradle
+!gradle.properties
+!gradle/wrapper/
+!gradle/wrapper/*
+.qa/
+runs/

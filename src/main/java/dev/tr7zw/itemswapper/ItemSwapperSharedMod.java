@@ -74,11 +74,8 @@ public abstract class ItemSwapperSharedMod extends ItemSwapperBase {
         clientProviderManager.registerNameProvider(new InstrumentItemNameProvider());
         clientProviderManager.registerNameProvider(new RecordNameProvider());
 
-        //? if < 1.21.2 {
-        /*
         clientProviderManager
                 .registerNameProvider(new dev.tr7zw.itemswapper.provider.SmithingTemplateItemNameProvider());
-        *///? }
     }
 
     public void clientTick() {
@@ -236,7 +233,7 @@ public abstract class ItemSwapperSharedMod extends ItemSwapperBase {
 
     /**
      * Opens a screen without unbinding the mouse
-     * 
+     *
      * @param screen
      */
     private static void openScreen(Screen screen) {
@@ -266,6 +263,15 @@ public abstract class ItemSwapperSharedMod extends ItemSwapperBase {
 
     public ItemGroupManager getItemGroupManager() {
         return itemGroupManager;
+    }
+
+    public void resetConnectionSupport() {
+        enableShulkers = false;
+        enableRefill = false;
+        modDisabled = false;
+        bypassAccepted = false;
+        disabledByPlayer = false;
+        pressed = false;
     }
 
     public void setEnableShulkers(boolean value) {

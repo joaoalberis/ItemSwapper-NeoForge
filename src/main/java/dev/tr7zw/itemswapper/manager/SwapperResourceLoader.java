@@ -1,7 +1,5 @@
 package dev.tr7zw.itemswapper.manager;
 
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.util.*;
 import java.util.Map.Entry;
 
@@ -23,23 +21,16 @@ import dev.tr7zw.transition.mc.ComponentProvider;
 import dev.tr7zw.transition.mc.GeneralUtil;
 
 import net.minecraft.resources.*;
-import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
-public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener,
-        ResourceManagerReloadListener {
+public class SwapperResourceLoader implements ResourceManagerReloadListener {
     public List<Builder> itemGroups = new ArrayList<>();
     public List<ItemList.Builder> itemLists = new ArrayList<>();
     public List<ItemGroupModifier> itemGroupModifiers = new ArrayList<>();
     public List<ItemListModifier> itemListModifiers = new ArrayList<>();
-
-    @Override
-    public Identifier getFabricId() {
-        return getResourceLocation("itemswapper", "itemgroups");
-    }
 
     @Override
     public void onResourceManagerReload(ResourceManager resourceManager) {
@@ -50,11 +41,10 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
         itemLists.clear();
         ItemSwapperSharedMod.instance.getItemGroupManager().reset();
         resourceManager.listResources("itemgroups", id -> id.getPath().endsWith(".json")).forEach((id, resourceRef) -> {
-            try {
-                InputStream stream = resourceRef.open();
-                JsonElement data = JsonParser.parseReader(new InputStreamReader(stream));
+            try (var reader = resourceRef.openAsReader()) {
+                JsonElement data = JsonParser.parseReader(reader);
                 String ids = id.toString().replaceFirst("itemgroups/", "").replaceFirst(".json", "");
-                Entry<Identifier, JsonElement> entry = new AbstractMap.SimpleEntry<>(getResourceLocation(ids), data);
+                Entry<ResourceLocation, JsonElement> entry = new AbstractMap.SimpleEntry<>(getResourceLocation(ids), data);
                 processEntry(entry);
             } catch (Exception e) {
                 ItemSwapperBase.LOGGER.error("Error occurred while loading resource {}. {}", id.toString(),
@@ -70,7 +60,7 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
         //ItemSwapperSharedMod.instance.getItemGroupManager().dumpUnmappedItems();
     }
 
-    private void processEntry(Entry<Identifier, JsonElement> entry) {
+    private void processEntry(Entry<ResourceLocation, JsonElement> entry) {
         try {
             if (!entry.getKey().getNamespace().equals("itemswapper")) {
                 return;
@@ -158,7 +148,7 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
         }
     }
 
-    private void processV2(Identifier jsonLocation, JsonElement json) {
+    private void processV2(ResourceLocation jsonLocation, JsonElement json) {
         if (!json.isJsonObject()) {
             ItemSwapperBase.LOGGER.error("Invalid data in {}", jsonLocation);
             return;
@@ -185,7 +175,7 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
         }
     }
 
-    private void processList(Identifier jsonLocation, JsonObject json) {
+    private void processList(ResourceLocation jsonLocation, JsonObject json) {
         ItemList.Builder group = ItemList.builder().withId(jsonLocation);
         if (json.has("disableAutoLink") && json.get("disableAutoLink").isJsonPrimitive()) {
             group.withDisableAutoLink(json.get("disableAutoLink").getAsBoolean());
@@ -225,7 +215,7 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
         itemLists.add(group);
     }
 
-    private void processPalette(Identifier jsonLocation, JsonObject json) {
+    private void processPalette(ResourceLocation jsonLocation, JsonObject json) {
         Builder group = ItemGroup.builder().withId(jsonLocation);
         if (json.has("priority") && json.get("priority").isJsonPrimitive()) {
             group.withPriority(json.getAsJsonPrimitive("priority").getAsInt());
@@ -269,7 +259,7 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
         itemGroups.add(group);
     }
 
-    private void processListModification(Identifier jsonLocation, JsonObject json) {
+    private void processListModification(ResourceLocation jsonLocation, JsonObject json) {
         ItemListModifier.Builder changes = ItemListModifier.builder();
         if (json.has("target") && json.get("target").isJsonPrimitive()) {
             try {
@@ -284,7 +274,7 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
         itemListModifiers.add(changes.build());
     }
 
-    private void processPaletteModification(Identifier jsonLocation, JsonObject json) {
+    private void processPaletteModification(ResourceLocation jsonLocation, JsonObject json) {
         ItemGroupModifier.Builder changes = ItemGroupModifier.builder();
         if (json.has("target") && json.get("target").isJsonPrimitive()) {
             try {
@@ -299,7 +289,7 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
         itemGroupModifiers.add(changes.build());
     }
 
-    private List<Shortcut> processShortcuts(Identifier jsonLocation, JsonElement object) {
+    private List<Shortcut> processShortcuts(ResourceLocation jsonLocation, JsonElement object) {
         if (object == null) {
             return Collections.emptyList();
         }
@@ -339,7 +329,7 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
         return shortcuts;
     }
 
-    private ItemEntry[] processItems(Identifier jsonLocation, JsonElement object) {
+    private ItemEntry[] processItems(ResourceLocation jsonLocation, JsonElement object) {
         if (object == null) {
             return null;
         }
@@ -371,7 +361,7 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
                 if (item == Items.AIR) {
                     ItemSwapperBase.LOGGER.info("Unable to find " + resourceLocation + ", ignoring.");
                 }
-                Identifier link = null;
+                ResourceLocation link = null;
                 if (obj.has("link") && obj.get("link").isJsonPrimitive()) {
                     try {
                         link = getResourceLocation((obj.get("link").getAsString()));
@@ -400,7 +390,7 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
         return null;
     }
 
-    private void processCombined(Identifier jsonLocation, JsonElement json) {
+    private void processCombined(ResourceLocation jsonLocation, JsonElement json) {
         if (json == null) {
             return;
         }
@@ -433,7 +423,7 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
         }
     }
 
-    private Item[] getItemArray(Identifier jsonLocation, JsonElement json, boolean pallet) {
+    private Item[] getItemArray(ResourceLocation jsonLocation, JsonElement json, boolean pallet) {
         if (json == null) {
             return null;
         }
@@ -466,25 +456,5 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
             return itemList.toArray(new Item[0]);
         }
         return null;
-    }
-
-    public static class ResourceLoaderInit {
-
-        public static void init() {
-            //? if >= 26.1 {
-
-            net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(
-                    GeneralUtil.getResourceLocation("itemswapper:reloader"), new SwapperResourceLoader());
-            //? } else if >= 1.21.10 {
-
-            /*net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloader(
-                    GeneralUtil.getResourceLocation("itemswapper:reloader"), new SwapperResourceLoader());
-            *///? } else {
-            /*
-            net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(PackType.CLIENT_RESOURCES)
-                    .registerReloadListener(
-                            (net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener) new SwapperResourceLoader());
-            *///? }
-        }
     }
 }

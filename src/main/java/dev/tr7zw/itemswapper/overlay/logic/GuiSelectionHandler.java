@@ -3,7 +3,6 @@ package dev.tr7zw.itemswapper.overlay.logic;
 import java.util.ArrayList;
 import java.util.List;
 
-import dev.tr7zw.itemswapper.compat.ControlifySupport;
 import dev.tr7zw.itemswapper.compat.ViveCraftSupport;
 import dev.tr7zw.itemswapper.overlay.ItemSwapperUIAbstractInput;
 import net.minecraft.client.Minecraft;
@@ -26,7 +25,7 @@ public class GuiSelectionHandler {
     private double offsetY = 0;
 
     public void updateSelection(double x, double y, ItemSwapperUIAbstractInput input) {
-        if (ViveCraftSupport.getInstance().isActive() || ControlifySupport.getInstance().isActive(input)) {
+        if (ViveCraftSupport.getInstance().isActive() || input.hasVCursorHandler()) {
             // Direct mouse input
             cursorX = mouseX;
             cursorY = mouseY;

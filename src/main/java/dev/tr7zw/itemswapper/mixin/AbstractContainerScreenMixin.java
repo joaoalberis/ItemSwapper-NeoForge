@@ -18,13 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 
-//? if >= 1.20.0 {
-
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-//? } else {
-/*
-import com.mojang.blaze3d.vertex.PoseStack;
-*///? }
+import net.minecraft.client.gui.GuiGraphics;
 
 @Mixin(AbstractContainerScreen.class)
 public class AbstractContainerScreenMixin extends Screen {
@@ -58,20 +52,9 @@ public class AbstractContainerScreenMixin extends Screen {
         }
     }
 
-    //? if >= 26.1 {
-
-    @Inject(method = "extractContents", at = @At("TAIL"))
-    //? } else {
-    /*
     @Inject(method = "render", at = @At("TAIL"))
-    *///? }
-       //? if >= 1.20.0 {
 
-    private void render(GuiGraphicsExtractor graphics, int i, int j, float f, CallbackInfo info) {
-        //? } else {
-        /*
-            private void render(PoseStack graphics, int i, int j, float f, CallbackInfo info) {
-        *///? }
+    private void render(GuiGraphics graphics, int i, int j, float f, CallbackInfo info) {
         if (copyToClipboardBtn != null) {
             copyToClipboardBtn.setX(this.leftPos + this.imageWidth - 20);
         }

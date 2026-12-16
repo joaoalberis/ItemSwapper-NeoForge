@@ -5,7 +5,7 @@ import net.minecraft.world.item.Item;
 
 public class ItemListModifier {
 
-    private final Identifier target;
+    private final ResourceLocation target;
     private final Item[] addItems;
     private final Item[] removeItems;
 
@@ -15,7 +15,7 @@ public class ItemListModifier {
         this.removeItems = builder.removeItems;
     }
 
-    public Identifier getTarget() {
+    public ResourceLocation getTarget() {
         return target;
     }
 
@@ -32,14 +32,14 @@ public class ItemListModifier {
     }
 
     public static final class Builder {
-        private Identifier target;
+        private ResourceLocation target;
         private Item[] addItems;
         private Item[] removeItems;
 
         private Builder() {
         }
 
-        public Builder withTarget(Identifier target) {
+        public Builder withTarget(ResourceLocation target) {
             this.target = target;
             return this;
         }

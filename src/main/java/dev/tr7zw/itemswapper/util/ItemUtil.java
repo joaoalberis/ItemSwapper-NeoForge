@@ -94,7 +94,13 @@ public final class ItemUtil {
                     // Can't put a shulker into a shulker, so search a different spot
                     continue;
                 }
-                NetworkUtil.swapItem(slot.inventory(), slot.slot());
+                if (item == Items.AIR) {
+                    if (!NetworkUtil.storeInShulker(slot.inventory(), slot.slot())) {
+                        continue;
+                    }
+                } else {
+                    NetworkUtil.swapItem(slot.inventory(), slot.slot());
+                }
             }
             clientAPI.itemSwapSentEvent.callEvent(new SwapSent(slot));
             return true;
@@ -103,16 +109,9 @@ public final class ItemUtil {
     }
 
     public static void swapWithSlot(int hudSlot) {
-        //? if >= 26.1 {
 
-        minecraft.gameMode.handleContainerInput(minecraft.player.inventoryMenu.containerId, hudSlot,
-                InventoryUtil.getSelectedId(minecraft.player.getInventory()),
-                net.minecraft.world.inventory.ContainerInput.SWAP, minecraft.player);
-        //? } else {
-
-        /*minecraft.gameMode.handleInventoryMouseClick(minecraft.player.inventoryMenu.containerId, hudSlot,
+        minecraft.gameMode.handleInventoryMouseClick(minecraft.player.inventoryMenu.containerId, hudSlot,
                 InventoryUtil.getSelectedId(minecraft.player.getInventory()), net.minecraft.world.inventory.ClickType.SWAP, minecraft.player);
-        *///? }
     }
 
 }

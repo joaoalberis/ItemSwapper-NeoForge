@@ -6,7 +6,7 @@ import net.minecraft.world.item.Item;
 
 /**
  * Grabbing the internal Item map, should add support to modded variants
- * 
+ *
  * @author tr7zw
  *
  */

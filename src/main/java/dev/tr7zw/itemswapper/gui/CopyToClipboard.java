@@ -10,39 +10,25 @@ import org.jetbrains.annotations.NotNull;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import dev.tr7zw.itemswapper.ItemSwapperMod;
+
 import dev.tr7zw.trender.gui.client.RenderContext;
 import dev.tr7zw.itemswapper.ItemSwapperBase;
 import dev.tr7zw.transition.mc.ComponentProvider;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.CommonComponents;
+
 import net.minecraft.resources.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-//? if >= 1.20.0 {
-
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-//? } else {
-/*
-import com.mojang.blaze3d.vertex.PoseStack;
-*///? }
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 
-//? if >= 1.20.2 {
+import net.minecraft.client.gui.components.Button;
 
-import com.terraformersmc.modmenu.gui.widget.LegacyTexturedButtonWidget;
+public class CopyToClipboard extends Button {
 
-public class CopyToClipboard extends LegacyTexturedButtonWidget {
-    //? } else {
-    /*
-    import net.minecraft.client.gui.components.ImageButton;
-    
-    public class CopyToClipboard extends ImageButton {
-    *///? }
-
-    private static final Identifier texture = getResourceLocation(ItemSwapperBase.MODID, "textures/gui/button.png");
+    private static final ResourceLocation texture = getResourceLocation(ItemSwapperBase.MODID, "textures/gui/button.png");
 
     private static final int TEXTURE_WIDTH = 10;
     private static final int TEXTURE_HEIGHT = 18;
@@ -50,29 +36,11 @@ public class CopyToClipboard extends LegacyTexturedButtonWidget {
     private static final int BUTTON_HEIGHT = 9;
 
     public CopyToClipboard(Screen screen, int i, int j) {
-        super(i, j, 10, 9, 0, 0, 19, texture, TEXTURE_WIDTH, TEXTURE_HEIGHT,
-                //? if >= 1.21.10 {
-
-                press -> {
-                    onPress();
-                }
-                //? } else {
-                /*
-                        null
-                        *///? }
-                , CommonComponents.EMPTY);
+        super(i, j, BUTTON_WIDTH, BUTTON_HEIGHT, ComponentProvider.translatable("text.itemswapper.button.copyToClipboard.tooltip"),
+                button -> copyPalette(), DEFAULT_NARRATION);
     }
 
-    //? if < 1.21.10 {
-    /*
-    @Override
-    *///? }
-    public
-    //? if >= 1.21.10 {
-
-    static
-    //? }
-    void onPress() {
+    private static void copyPalette() {
         if (Minecraft.getInstance().player == null) {
             return;
         }
@@ -86,30 +54,16 @@ public class CopyToClipboard extends LegacyTexturedButtonWidget {
         String json = arrayToJson(items);
 
         Minecraft.getInstance().keyboardHandler.setClipboard(json);
-        ItemSwapperMod.LOGGER.info(json);
+
         //        instance.player
         //                .sendSystemMessage(ComponentProvider.translatable("text.itemswapper.button.copyToClipboard.success"));
 
     }
 
     @Override
-    //? if >= 26.1 {
 
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+        public void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
         RenderContext renderContext = new RenderContext(graphics);
-        //? } else if >= 1.21.11 {
-
-        /*public void renderContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-        RenderContext renderContext = new RenderContext(graphics);
-        *///? } else if >= 1.20.0 {
-        /*
-        public void renderWidget(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-        RenderContext renderContext = new RenderContext(graphics);
-        *///? } else {
-        /*
-            public void renderWidget(@NotNull PoseStack pose, int mouseX, int mouseY, float deltaTicks) {
-        RenderContext renderContext = new RenderContext(Minecraft.getInstance().screen, pose);
-        *///? }
            //        RenderSystem.enableDepthTest();
            //        RenderSystem.enableBlend();
            // FIXME: Cursed and broken, but doesn't scale everything anymore

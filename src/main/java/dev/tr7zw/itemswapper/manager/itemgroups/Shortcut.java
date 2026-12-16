@@ -8,7 +8,7 @@ public interface Shortcut {
     public Icon getIcon();
 
     /**
-     * 
+     *
      * @param action
      * @return true if the UI should be kept open if possible
      */

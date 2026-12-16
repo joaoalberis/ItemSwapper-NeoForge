@@ -13,14 +13,6 @@ import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-//? if < 1.20.5 {
-/*
-import net.minecraft.world.item.alchemy.PotionUtils;
-import net.minecraft.util.StringUtil;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.network.chat.ComponentContents;
-import java.util.List;
-*///? }
 
 public class PotionNameProvider implements NameProvider {
 
@@ -34,17 +26,6 @@ public class PotionNameProvider implements NameProvider {
 
     @Override
     public Component getDisplayName(ItemStack item) {
-        //? if < 1.20.5 {
-        /*
-        List<MobEffectInstance> effects = PotionUtils.getPotion(item).getEffects();
-        if (!effects.isEmpty()) {
-            MutableComponent comp = formatEffect(effects.get(0));
-            if (effects.size() >= 2) {
-                comp.append(", ").append(formatEffect(effects.get(1)));
-            }
-            return comp;
-        }
-        *///? } else {
 
         net.minecraft.world.item.alchemy.PotionContents potionContents = item
                 .get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
@@ -70,28 +51,7 @@ public class PotionNameProvider implements NameProvider {
             }
             return effects;
         }
-        //? }
         return item.getHoverName();
     }
-
-    //? if < 1.20.5 {
-    /*
-    private MutableComponent formatEffect(MobEffectInstance effect) {
-        MutableComponent comp = ComponentProvider.empty().append(effect.getEffect().getDisplayName());
-        if (effect.getAmplifier() > 1) {
-            comp.append(" ").append(ComponentProvider.translatable("potion.potency." + effect.getAmplifier()));
-        }
-        if (effect.getDuration() > 1) {
-            //?if >= 1.20.4 {
-            comp.append(" (").append(ComponentProvider.literal(StringUtil.formatTickDuration(effect.getDuration(), 20)))
-                    .append(")");
-            //? } else {
-            /^comp.append(" (").append(ComponentProvider.literal(StringUtil.formatTickDuration(effect.getDuration())))
-                    .append(")");
-            ^///? }
-        }
-        return comp;
-    }
-    *///? }
 
 }

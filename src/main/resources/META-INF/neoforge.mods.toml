@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LGPL-3.0-only"
+
+[[mods]]
+modId="itemswapper"
+version="0.10.1-port.1"
+displayName="ItemSwapper for NeoForge (Unofficial)"
+authors="tr7zw and contributors; unofficial port by Albis"
+description="Contextual item palettes, inventory switching and optional native shulker support. Independent unofficial port, not endorsed by upstream."
+
+[[mixins]]
+config="itemswapper.mixins.json"
+
+[[mixins]]
+config="itemswapper.forgematica.mixins.json"
+requiredMods=["forgematica"]
+
+[[dependencies.itemswapper]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.itemswapper]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

@@ -22,21 +22,11 @@ public final class RenderHelper {
 
     private static final Minecraft minecraft = Minecraft.getInstance();
 
-    //? if >= 1.20.0 {
-
     public static final int LAYERS_BACKGROUND = 0;
     public static final int LAYERS_SELECTION = 300;
     public static final int LAYERS_ITEM = 2000;
     public static final int LAYERS_TOOLTIP = 3000;
     public static final int LAYERS_CURSOR = 4000;
-    //? } else {
-    /*
-    public static final int LAYERS_BACKGROUND = 0;
-    public static final int LAYERS_SELECTION = 1;
-    public static final int LAYERS_ITEM = 2;
-    public static final int LAYERS_TOOLTIP = 400;
-    public static final int LAYERS_CURSOR = 450;
-    *///? }
 
     private RenderHelper() {
         // private
@@ -104,40 +94,27 @@ public final class RenderHelper {
     public static void renderSlot(RenderContext graphics, int x, int y, Player arg, ItemStack arg2, int k,
             SlotEffect effect, int count) {
         if (!arg2.isEmpty()) {
-            //? if < 1.21.6 {
-            /*
+
             graphics.getPose().pushPose();
             graphics.getPose().translate(0, 0, 200);
-            *///? }
             ItemStack copy = arg2.copy();
             copy.setCount(1);
             if (effect != SlotEffect.NONE) {
                 RenderHelper.renderUnavailableItem(graphics, arg, copy, x, y, k, effect);
-                //? if < 1.21.6 {
-                /*
+
                 graphics.getPose().popPose();
-                *///? }
                 return;
             }
             graphics.renderItem(arg, copy, x, y, k);
-            //? if >= 1.21.5 {
 
-            //? } else if >= 1.21.2 {
-
-            // com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.CoreShaders.POSITION_COLOR);
-            //? } else {
-            /*
             com.mojang.blaze3d.systems.RenderSystem
                     .setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
-            *///? }
             graphics.renderItemDecorations(minecraft.font, copy, x, y);
             int color = count > 64 ? 0xFFFFFF00 : 0xFFFFFFFF;
             if (count > 1)
                 RenderHelper.renderGuiItemCount(minecraft.font, "" + Math.min(64, count), x, y, color, graphics);
-            //? if < 1.21.6 {
-            /*
+
             graphics.getPose().popPose();
-            *///? }
         }
     }
 
@@ -176,13 +153,8 @@ public final class RenderHelper {
         int originX = minecraft.getWindow().getGuiScaledWidth() / 2;
         int originY = minecraft.getWindow().getGuiScaledHeight() / 2;
         TextColor textColor = arg2.getHoverName().getStyle().getColor();
-        //? if <= 1.20.4 {
-        /*
-        ChatFormatting rarityColor = arg2.getRarity().color;
-        *///? } else {
 
         ChatFormatting rarityColor = arg2.getRarity().color();
-        //? }
         int color = 0xFFFFFF;
         if (grayOut) {
             color = 0xAAAAAA;

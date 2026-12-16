@@ -10,7 +10,7 @@ import static dev.tr7zw.transition.mc.GeneralUtil.getResourceLocation;
 import dev.tr7zw.itemswapper.ItemSwapperSharedMod;
 import dev.tr7zw.itemswapper.ItemSwapperUI;
 import dev.tr7zw.itemswapper.api.client.ContainerProvider;
-import dev.tr7zw.itemswapper.compat.ControlifySupport;
+
 import dev.tr7zw.itemswapper.compat.ViveCraftSupport;
 import dev.tr7zw.itemswapper.config.ConfigManager;
 import dev.tr7zw.itemswapper.manager.ClientProviderManager;
@@ -50,14 +50,7 @@ import lombok.Setter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 
-//? if >= 1.20.0 {
-
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-
-//? } else {
-/*
-import com.mojang.blaze3d.vertex.PoseStack;
-*///? }
+import net.minecraft.client.gui.GuiGraphics;
 
 public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
 
@@ -226,19 +219,9 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
     }
 
     @Override
-    //? if >= 26.1 {
 
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
+        public void render(GuiGraphics graphics, int mouseX, int mouseY, float f) {
         RenderContext renderContext = new RenderContext(graphics);
-        //? } else if >= 1.20.0 {
-
-        /*public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
-        RenderContext renderContext = new RenderContext(graphics);
-        *///? } else {
-        /*
-            public void render(PoseStack pose, int mouseX, int mouseY, float f) {
-        RenderContext renderContext = new RenderContext(this, pose);
-        *///? }
         int originX = minecraft.getWindow().getGuiScaledWidth() / 2 + globalXOffset;
         int originY = minecraft.getWindow().getGuiScaledHeight() / 2 + globalYOffset;
 
@@ -261,27 +244,16 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
         }
 
         if (configManager.getConfig().showCursor && !hideCursor && !ViveCraftSupport.getInstance().isActive()
-                && !ControlifySupport.getInstance().isActive(this)) {
-            //? if >= 1.21.5 {
+                && !hasVCursorHandler()) {
 
-            //? } else if >= 1.21.2 {
-
-            // RenderSystem.setShader(net.minecraft.client.renderer.CoreShaders.POSITION_TEX);
-            //? } else {
-            /*
             RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexShader);
-            *///? }
-               //? if < 1.21.6 {
-               /*
+
                renderContext.getPose().pushPose();
                renderContext.getPose().translate(0, 0, dev.tr7zw.itemswapper.util.RenderHelper.LAYERS_CURSOR);
-               *///? }
             renderContext.blit(WidgetUtil.CURSOR_LOCATION, originX + (int) selectionHandler.getCursorX() - 12,
                     originY + (int) selectionHandler.getCursorY() - 12, 0, 0, 24, 24, 24, 24);
-            //? if < 1.21.6 {
-            /*
+
             renderContext.getPose().popPose();
-            *///? }
         }
     }
 

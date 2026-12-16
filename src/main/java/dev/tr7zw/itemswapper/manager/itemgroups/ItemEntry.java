@@ -7,15 +7,15 @@ import net.minecraft.world.item.Item;
 public class ItemEntry {
 
     private final Item item;
-    private final Identifier link;
+    private final ResourceLocation link;
     private final Component nameOverwride;
     private final boolean actAsLink;
 
-    public ItemEntry(Item item, Identifier link) {
+    public ItemEntry(Item item, ResourceLocation link) {
         this(item, link, null, false);
     }
 
-    public ItemEntry(Item item, Identifier link, Component nameOverwride, boolean actAsLink) {
+    public ItemEntry(Item item, ResourceLocation link, Component nameOverwride, boolean actAsLink) {
         this.item = item;
         this.link = link;
         this.nameOverwride = nameOverwride;
@@ -26,7 +26,7 @@ public class ItemEntry {
         return item;
     }
 
-    public Identifier getLink() {
+    public ResourceLocation getLink() {
         return link;
     }
 

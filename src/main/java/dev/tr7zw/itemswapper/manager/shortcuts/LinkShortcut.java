@@ -21,17 +21,17 @@ import net.minecraft.world.item.Items;
 public class LinkShortcut implements Shortcut {
 
     private final ItemGroupManager manager = ItemSwapperSharedMod.instance.getItemGroupManager();
-    private final Identifier nextId;
+    private final ResourceLocation nextId;
     private final Component displayName;
     private final Item displayIcon;
 
-    public LinkShortcut(Identifier nextId) {
+    public LinkShortcut(ResourceLocation nextId) {
         this.nextId = nextId;
         this.displayName = null;
         this.displayIcon = null;
     }
 
-    public LinkShortcut(Identifier nextId, Component displayName, Item icon) {
+    public LinkShortcut(ResourceLocation nextId, Component displayName, Item icon) {
         this.nextId = nextId;
         this.displayName = displayName;
         this.displayIcon = icon;

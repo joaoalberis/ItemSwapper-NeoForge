@@ -8,14 +8,14 @@ import net.minecraft.world.item.Item;
 
 public class ItemList {
 
-    private final Identifier id;
+    private final ResourceLocation id;
     private final Component displayName;
     private final Item icon;
     private final Item[] items;
     private final Set<Item> openOnlyItems;
     private final Set<Item> ignoreItems;
     private final boolean disableAutoLink;
-    private final Identifier link;
+    private final ResourceLocation link;
     private final List<Shortcut> shortcuts;
     private boolean paletteList = false;
 
@@ -32,7 +32,7 @@ public class ItemList {
         this.paletteList = builder.paletteList;
     }
 
-    public Identifier getId() {
+    public ResourceLocation getId() {
         return id;
     }
 
@@ -60,7 +60,7 @@ public class ItemList {
         return ignoreItems;
     }
 
-    public Identifier getLink() {
+    public ResourceLocation getLink() {
         return link;
     }
 
@@ -77,21 +77,21 @@ public class ItemList {
     }
 
     public static final class Builder {
-        private Identifier id;
+        private ResourceLocation id;
         private Component displayName;
         private Item icon;
         private Item[] items;
         private Set<Item> openOnlyItems = Collections.emptySet();
         private Set<Item> ignoreItems = Collections.emptySet();
         private boolean disableAutoLink;
-        private Identifier link;
+        private ResourceLocation link;
         private List<Shortcut> shortcuts = Collections.emptyList();
         private boolean paletteList = false;
 
         private Builder() {
         }
 
-        public Builder withId(Identifier id) {
+        public Builder withId(ResourceLocation id) {
             this.id = id;
             return this;
         }
@@ -126,7 +126,7 @@ public class ItemList {
             return this;
         }
 
-        public Builder withLink(Identifier link) {
+        public Builder withLink(ResourceLocation link) {
             this.link = link;
             return this;
         }
@@ -141,7 +141,7 @@ public class ItemList {
             return this;
         }
 
-        public Identifier getId() {
+        public ResourceLocation getId() {
             return id;
         }
 

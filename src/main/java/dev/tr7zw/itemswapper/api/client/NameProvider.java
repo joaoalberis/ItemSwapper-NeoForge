@@ -7,7 +7,7 @@ public interface NameProvider {
 
     /**
      * Check if this NameProvider wants to provide the display name for this item
-     * 
+     *
      * @param item
      * @return
      */
@@ -15,7 +15,7 @@ public interface NameProvider {
 
     /**
      * Provide a formatted display name for the provided item.
-     * 
+     *
      * @param item
      * @return
      */

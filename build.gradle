@@ -1,0 +1,104 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = '0.10.1-port.1+mc1.21.1'
+group = 'dev.albis.ports'
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+sourceSets.main.java.srcDir 'XTVersionless/src/main/java'
+repositories {
+    mavenCentral()
+    // The primary file of Forgematica PFUOWUDF is the sources JAR. Select the exact
+    // NeoForge binaries from Modrinth by release ID and name instead of the Maven alias.
+    exclusiveContent {
+        forRepository {
+            ivy {
+                name = 'ModrinthOptional'
+                url = 'https://cdn.modrinth.com/data/'
+                patternLayout { artifact '[module]/versions/[revision]/[artifact].[ext]' }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroup 'modrinth.optional' }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'tr7zw'
+                url = 'https://maven.tr7zw.dev/repository/maven-public/'
+            }
+        }
+        filter { includeGroup 'dev.tr7zw' }
+    }
+}
+
+neoForge {
+    version = '21.1.268'
+    runs {
+        client {
+            client()
+            gameDirectory = file('runs/client')
+        }
+        server {
+            server()
+            gameDirectory = file('runs/server')
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file('runs/gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'itemswapper'
+        }
+    }
+    mods { itemswapper { sourceSet sourceSets.main } }
+    unitTest {
+        enable()
+        testedMod = mods.itemswapper
+    }
+}
+
+dependencies {
+    // Client integration APIs: not bundled and never installed as mandatory runtime mods.
+    [
+        ['DOUdJVEm', 'RqsNKKLK', 'controlify-3.0.1+lts+1.21.1-neoforge'],
+        ['bXX9h73M', 'oz41N6Dp', 'midnightcontrols-neoforge-1.10.0.1'],
+        ['dCKRaeBC', 'PFUOWUDF', 'forgematica-0.4.3+mc1.21.1']
+    ].each { projectId, release, fileName ->
+        compileOnly("modrinth.optional:${projectId}:${release}") {
+            transitive = false
+            artifact { name = fileName; type = 'jar'; extension = 'jar' }
+        }
+    }
+    compileOnly 'org.projectlombok:lombok:1.18.44'
+    annotationProcessor 'org.projectlombok:lombok:1.18.44'
+    ['TRender': '1.0.18', 'TRansition': '1.0.29'].each { name, ver ->
+        def lib = "dev.tr7zw:${name}:${ver}-1.21.1-neoforge-SNAPSHOT"
+        implementation(lib) { transitive = false }
+        jarJar(lib) { transitive = false }
+    }
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testImplementation 'org.objenesis:objenesis:3.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-Xmaxerrs','250'])
+}
+tasks.named('test') { useJUnitPlatform() }
+tasks.withType(Jar).configureEach {
+    from('LICENSE', 'NOTICE.md')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+// Native GameTests use the same main runtime but do not ship in the mod.
+sourceSets.main.java.srcDir 'src/gametest/java'
+sourceSets.main.resources.srcDir 'src/gametest/resources'
+tasks.named('jar') {
+    exclude 'dev/tr7zw/itemswapper/gametest/**'
+    exclude 'data/itemswapper/structure/test_cell.nbt'
+}

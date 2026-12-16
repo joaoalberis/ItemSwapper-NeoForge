@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Process containers inside the players inventory, returning a list of
  * {@link AvailableSlot}
- * 
+ *
  * @author tr7zw
  *
  */
