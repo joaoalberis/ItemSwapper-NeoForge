@@ -7,6 +7,7 @@ import dev.tr7zw.itemswapper.manager.ItemGroupManager.ListPage;
 import dev.tr7zw.itemswapper.manager.ItemGroupManager.NoPage;
 import dev.tr7zw.itemswapper.manager.ItemGroupManager.Page;
 import dev.tr7zw.itemswapper.manager.itemgroups.Icon;
+import dev.tr7zw.itemswapper.manager.itemgroups.ItemEntry;
 import dev.tr7zw.itemswapper.manager.itemgroups.Shortcut;
 import dev.tr7zw.itemswapper.manager.itemgroups.Icon.ItemIcon;
 import dev.tr7zw.itemswapper.manager.itemgroups.Icon.LinkIcon;
@@ -47,12 +48,7 @@ public class LinkShortcut implements Shortcut {
             } else if (group.group().getDisplayName() != null) {
                 name = group.group().getDisplayName();
             }
-            ItemStack icon = group.group().getItem(0).getItem().getDefaultInstance();
-            if (displayIcon != null && displayIcon != Items.AIR) {
-                icon = displayIcon.getDefaultInstance();
-            } else if (group.group().getIcon() != null && group.group().getIcon() != Items.AIR) {
-                icon = group.group().getIcon().getDefaultInstance();
-            }
+            ItemStack icon = resolvePaletteIcon(displayIcon, group.group().getIcon(), group.group().getItems());
             return new LinkIcon(icon, name, nextId);
         } else if (page instanceof ListPage list) {
             Component name = null;
@@ -61,15 +57,32 @@ public class LinkShortcut implements Shortcut {
             } else if (list.items().getDisplayName() != null) {
                 name = list.items().getDisplayName();
             }
-            ItemStack icon = list.items().getItems()[0].getDefaultInstance();
-            if (displayIcon != null && displayIcon != Items.AIR) {
-                icon = displayIcon.getDefaultInstance();
-            } else if (list.items().getIcon() != null && list.items().getIcon() != Items.AIR) {
-                icon = list.items().getIcon().getDefaultInstance();
-            }
+            ItemStack icon = resolveListIcon(displayIcon, list.items().getIcon(), list.items().getItems());
             return new LinkIcon(icon, name, nextId);
         }
         return new ItemIcon(Items.AIR.getDefaultInstance(), ComponentProvider.empty());
+    }
+
+    private static boolean hasIcon(Item item) {
+        return item != null && item != Items.AIR;
+    }
+
+    static ItemStack resolvePaletteIcon(Item override, Item configured, ItemEntry[] entries) {
+        if (hasIcon(override)) return override.getDefaultInstance();
+        if (hasIcon(configured)) return configured.getDefaultInstance();
+        for (ItemEntry entry : entries) {
+            if (entry != null && hasIcon(entry.getItem())) return entry.getItem().getDefaultInstance();
+        }
+        return ItemStack.EMPTY;
+    }
+
+    static ItemStack resolveListIcon(Item override, Item configured, Item[] entries) {
+        if (hasIcon(override)) return override.getDefaultInstance();
+        if (hasIcon(configured)) return configured.getDefaultInstance();
+        for (Item item : entries) {
+            if (hasIcon(item)) return item.getDefaultInstance();
+        }
+        return ItemStack.EMPTY;
     }
 
     @Override
